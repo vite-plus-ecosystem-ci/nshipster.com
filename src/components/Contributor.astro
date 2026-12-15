@@ -16,17 +16,15 @@ const Content = author ? (await render(author)).Content : null;
 <div class="contributor">
   <small>{t.writtenBy}</small>
 
-  {
-    author && Content && (
-      <>
-        <Avatar name={author.data.name} image={author.data.image} gravatar={author.data.gravatar} />
-        <div class="details">
-          <span>
-            <a href={authorURL(author)}>{author.data.name}</a>
-          </span>
-          <Content />
-        </div>
-      </>
-    )
-  }
+  {author && Content && (
+    <>
+      <Avatar name={author.data.name} image={author.data.image} gravatar={author.data.gravatar} />
+      <div class="details">
+        <span>
+          <a href={authorURL(author)}>{author.data.name}</a>
+        </span>
+        <Content />
+      </div>
+    </>
+  )}
 </div>

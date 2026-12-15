@@ -34,88 +34,81 @@ const archive = site.groups
 ---
 
 <Base title="NSHipster" path="/" home>
-  {
-    latest && (
-      <section id="latest">
-        <article>
-          <header>
-            <h2 class="title">
-              <a href={latest.data.url} data-astro-prefetch>
-                <Fragment set:html={title(latest.data.title)} />
-              </a>
-            </h2>
-          </header>
+  {latest && (
+    <section id="latest">
+      <article>
+        <header>
+          <h2 class="title">
+            <a href={latest.data.url} data-astro-prefetch>
+              <Fragment set:html={title(latest.data.title)} />
+            </a>
+          </h2>
+        </header>
 
-          <Fragment set:html={latest.data.excerptHTML} />
+        <Fragment set:html={latest.data.excerptHTML} />
 
-          <a class="readmore" href={latest.data.url} data-astro-prefetch>
-            {t.continueReading}<span class="visually-hidden">: {plainText(latest.data.title)}</span>
-          </a>
-        </article>
-      </section>
-    )
-  }
+        <a class="readmore" href={latest.data.url} data-astro-prefetch>
+          {t.continueReading}
+          <span class="visually-hidden">: {plainText(latest.data.title)}</span>
+        </a>
+      </article>
+    </section>
+  )}
 
-  {
-    sorted.length > 3 && (
-      <section id="recent">
-        <h2>{t.recentArticles}</h2>
+  {sorted.length > 3 && (
+    <section id="recent">
+      <h2>{t.recentArticles}</h2>
 
-        <ul>
-          {recent.map((post) => (
-            <li>
-              <a class="title" href={post.data.url}>
-                <Fragment set:html={title(post.data.title)} />
-              </a>
+      <ul>
+        {recent.map((post) => (
+          <li>
+            <a class="title" href={post.data.url}>
+              <Fragment set:html={title(post.data.title)} />
+            </a>
 
-              <Fragment set:html={post.data.excerptHTML} />
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
+            <Fragment set:html={post.data.excerptHTML} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   <section id="projects">
     <h2>{t.moreFromNSHipster}</h2>
 
     <ul>
-      {
-        site.projects.map((project) => (
-          <li>
-            <a class="project" href={project.url}>
-              <Image
-                class="icon"
-                src={projectIcons[project.id]}
-                alt=""
-                width={192}
-                aria-hidden="true"
-                draggable="false"
-              />
-              <div class="text">
-                <h3>{project.name}</h3>
-                <small>{new URL(project.url).host}</small>
-                <p>{project.description}</p>
-              </div>
-            </a>
-          </li>
-        ))
-      }
+      {site.projects.map((project) => (
+        <li>
+          <a class="project" href={project.url}>
+            <Image
+              class="icon"
+              src={projectIcons[project.id]}
+              alt=""
+              width={192}
+              aria-hidden="true"
+              draggable="false"
+            />
+            <div class="text">
+              <h3>{project.name}</h3>
+              <small>{new URL(project.url).host}</small>
+              <p>{project.description}</p>
+            </div>
+          </a>
+        </li>
+      ))}
     </ul>
   </section>
 
   <section id="archive" class="archive" role="navigation">
-    {
-      archive.map(({ group, posts }) => (
-        <dl>
-          <dt>{group}</dt>
-          {posts.map((post) => (
-            <dd>
-              <a href={post.data.url}>{archiveTitle(post.data.title)}</a>
-            </dd>
-          ))}
-        </dl>
-      ))
-    }
+    {archive.map(({ group, posts }) => (
+      <dl>
+        <dt>{group}</dt>
+        {posts.map((post) => (
+          <dd>
+            <a href={post.data.url}>{archiveTitle(post.data.title)}</a>
+          </dd>
+        ))}
+      </dl>
+    ))}
   </section>
 </Base>
