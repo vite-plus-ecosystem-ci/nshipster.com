@@ -43,37 +43,41 @@ const image = isArticle ? ogImage(post.slug, await postCard(post), Astro.site!) 
   title={post.title}
   path={post.url}
   image={image}
-  document={isArticle
-    ? {
-        description,
-        category: post.category,
-        categories: post.category ? [post.category] : [],
-        published: post.date.toISOString(),
-        modified: post.updatedOn.toISOString(),
-      }
-    : undefined}
-  article={isArticle
-    ? {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        headline: stripHTML(post.title).trim(),
-        description,
-        image: image && { "@type": "ImageObject", url: image.url, width: image.width, height: image.height },
-        datePublished: post.date.toISOString(),
-        dateModified: post.updatedOn.toISOString(),
-        mainEntityOfPage: { "@type": "WebPage", "@id": absolute(post.url) },
-        author: credited.length === 1 ? credited[0] : credited,
-        publisher: {
-          "@type": "Organization",
-          name: "NSHipster",
-          logo: { "@type": "ImageObject", url: absolute("/logo.png") },
-        },
-        speakable: {
-          "@type": "SpeakableSpecification",
-          xpath: ["/html/head/title", "/html/head/meta[@name='description']/@content"],
-        },
-      }
-    : undefined}
+  document={
+    isArticle
+      ? {
+          description,
+          category: post.category,
+          categories: post.category ? [post.category] : [],
+          published: post.date.toISOString(),
+          modified: post.updatedOn.toISOString(),
+        }
+      : undefined
+  }
+  article={
+    isArticle
+      ? {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: stripHTML(post.title).trim(),
+          description,
+          image: image && { "@type": "ImageObject", url: image.url, width: image.width, height: image.height },
+          datePublished: post.date.toISOString(),
+          dateModified: post.updatedOn.toISOString(),
+          mainEntityOfPage: { "@type": "WebPage", "@id": absolute(post.url) },
+          author: credited.length === 1 ? credited[0] : credited,
+          publisher: {
+            "@type": "Organization",
+            name: "NSHipster",
+            logo: { "@type": "ImageObject", url: absolute("/logo.png") },
+          },
+          speakable: {
+            "@type": "SpeakableSpecification",
+            xpath: ["/html/head/title", "/html/head/meta[@name='description']/@content"],
+          },
+        }
+      : undefined
+  }
   creator={isArticle ? author?.data.twitter : undefined}
   next={next?.data.url}
   previous={previous?.data.url}
@@ -87,50 +91,50 @@ const image = isArticle ? ogImage(post.slug, await postCard(post), Astro.site!) 
       </h1>
 
       <div class="byline">
-        {
-          coauthors.length > 0 ? (
+        {coauthors.length > 0 ? (
+          <>
+            {t.writtenBy}{" "}
+            <span class="authors">
+              {coauthors.map(({ name, author }, index) => (
+                <>
+                  {index === coauthors.length - 1 && "& "}
+                  <a rel="author" class="author" href={author ? authorURL(author) : undefined}>
+                    {author?.data.name ?? name}
+                  </a>{" "}
+                </>
+              ))}
+            </span>
+            <wbr />
+          </>
+        ) : author ? (
+          <>
+            {t.writtenBy}{" "}
+            <span class="authors">
+              <a class="author" href={authorURL(author)}>
+                {author.data.name}
+              </a>
+            </span>
+          </>
+        ) : (
+          post.author && (
             <>
-              {t.writtenBy}{" "}
-              <span class="authors">
-                {coauthors.map(({ name, author }, index) => (
-                  <>
-                    {index === coauthors.length - 1 && "& "}
-                    <a rel="author" class="author" href={author ? authorURL(author) : undefined}>
-                      {author?.data.name ?? name}
-                    </a>{" "}
-                  </>
-                ))}
-              </span>
-              <wbr />
+              {t.writtenBy} <span class="authors">{post.author}</span>
             </>
-          ) : author ? (
+          )
+        )}{" "}
+        <time datetime={shown.toISOString()} set:html={formatDate(shown)} />{" "}
+        {post.revisions.length > 0 &&
+          (post.commitHistoryURL ? (
             <>
-              {t.writtenBy}{" "}
-              <span class="authors">
-                <a class="author" href={authorURL(author)}>{author.data.name}</a>
-              </span>
+              (
+              <a href={encodeURI(post.commitHistoryURL)} rel="noopener noreferrer">
+                {t.revised}
+              </a>
+              )
             </>
           ) : (
-            post.author && (
-              <>
-                {t.writtenBy} <span class="authors">{post.author}</span>
-              </>
-            )
-          )
-        }
-
-        {" "}<time datetime={shown.toISOString()} set:html={formatDate(shown)} />{" "}
-
-        {
-          post.revisions.length > 0 &&
-            (post.commitHistoryURL ? (
-              <>
-                (<a href={encodeURI(post.commitHistoryURL)} rel="noopener noreferrer">{t.revised}</a>)
-              </>
-            ) : (
-              <>({t.revised})</>
-            ))
-        }
+            <>({t.revised})</>
+          ))}
       </div>
     </header>
 
@@ -139,60 +143,54 @@ const image = isArticle ? ogImage(post.slug, await postCard(post), Astro.site!) 
     </div>
 
     <footer>
-      {
-        (post.revisions.length > 0 || post.status) && (
-          <section id="revisions">
-            <small>NSMutableHipster</small>
+      {(post.revisions.length > 0 || post.status) && (
+        <section id="revisions">
+          <small>NSMutableHipster</small>
 
-            <p>
-              Questions? Corrections? <a href="https://github.com/NSHipster/articles/issues">Issues</a> and{" "}
-              <a href={`https://github.com/NSHipster/articles/blob/master/${post.sourcePath}`}>pull requests</a> are always
-              welcome.
-            </p>
+          <p>
+            Questions? Corrections? <a href="https://github.com/NSHipster/articles/issues">Issues</a> and{" "}
+            <a href={`https://github.com/NSHipster/articles/blob/master/${post.sourcePath}`}>pull requests</a> are
+            always welcome.
+          </p>
 
-            <p class="status">
-              {
-                hasSwiftVersion ? (
-                  <>
-                    {post.status?.reviewed ? (
-                      <em>
-                        This article uses Swift version {swift} and was last reviewed on {post.status.reviewed}.
-                      </em>
-                    ) : (
-                      <em>This article uses Swift version {swift}.</em>
-                    )}{" "}
-                    Find status information for all articles on the <a href="/status">status page</a>.
-                  </>
+          <p class="status">
+            {hasSwiftVersion ? (
+              <>
+                {post.status?.reviewed ? (
+                  <em>
+                    This article uses Swift version {swift} and was last reviewed on {post.status.reviewed}.
+                  </em>
                 ) : (
-                  post.status?.reviewed && <em>This article was last reviewed on {post.status.reviewed}.</em>
-                )
-              }
-            </p>
-          </section>
-        )
-      }
+                  <em>This article uses Swift version {swift}.</em>
+                )}{" "}
+                Find status information for all articles on the <a href="/status">status page</a>.
+              </>
+            ) : (
+              post.status?.reviewed && <em>This article was last reviewed on {post.status.reviewed}.</em>
+            )}
+          </p>
+        </section>
+      )}
 
       <section id="attribution">
         <Contributor author={author} />
       </section>
 
       <section>
-        {
-          continueWith && continueWith.data.url !== post.url && (
-            <div id="continue">
-              <small>{t.nextArticle}</small>
-              <article>
-                <h2 class="title">
-                  <a rel="next" href={continueWith.data.url} data-astro-prefetch>
-                    <Fragment set:html={titleHTML(stripHTML(continueWith.data.title))} />
-                  </a>
-                </h2>
+        {continueWith && continueWith.data.url !== post.url && (
+          <div id="continue">
+            <small>{t.nextArticle}</small>
+            <article>
+              <h2 class="title">
+                <a rel="next" href={continueWith.data.url} data-astro-prefetch>
+                  <Fragment set:html={titleHTML(stripHTML(continueWith.data.title))} />
+                </a>
+              </h2>
 
-                <Fragment set:html={continueWith.data.excerptHTML} />
-              </article>
-            </div>
-          )
-        }
+              <Fragment set:html={continueWith.data.excerptHTML} />
+            </article>
+          </div>
+        )}
       </section>
     </footer>
   </article>

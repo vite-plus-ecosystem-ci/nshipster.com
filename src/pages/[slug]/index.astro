@@ -65,14 +65,12 @@ const { Content } = await render(entry);
 const components = { h2: H2, h3: H3, h4: H4, a: ArticleLink };
 ---
 
-{
-  plain ? (
-    <Page title={post.title} path={post.url} noindex={post.retired} markdown={markdownPath(post.url)}>
-      <Content components={components} />
-    </Page>
-  ) : (
-    <Article post={post} isArticle={isArticle} next={next} previous={previous} continueWith={continueWith}>
-      {mdx ? <Content components={components} /> : <Content />}
-    </Article>
-  )
-}
+{plain ? (
+  <Page title={post.title} path={post.url} noindex={post.retired} markdown={markdownPath(post.url)}>
+    <Content components={components} />
+  </Page>
+) : (
+  <Article post={post} isArticle={isArticle} next={next} previous={previous} continueWith={continueWith}>
+    {mdx ? <Content components={components} /> : <Content />}
+  </Article>
+)}

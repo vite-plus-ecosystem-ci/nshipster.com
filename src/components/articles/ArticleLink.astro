@@ -17,4 +17,6 @@ if (href) {
 }
 ---
 
-<a {...rest} href={href} rel={external ? "noopener noreferrer" : rel}><slot /></a>
+<a {...rest} href={href} rel={external ? "noopener noreferrer" : rel}>
+  <slot />
+</a>

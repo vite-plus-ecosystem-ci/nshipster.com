@@ -24,8 +24,7 @@ const size = await assets.size(asset);
 const variants = size ? await assets.variants(asset) : [];
 // Calculate whichever dimension is missing, as the legacy transform does.
 const resolvedWidth = width ?? (size && height ? Math.round((height * size.width) / size.height) : size?.width);
-const resolvedHeight =
-  height ?? (size && width ? Math.round((width * size.height) / size.width) : size?.height);
+const resolvedHeight = height ?? (size && width ? Math.round((width * size.height) / size.width) : size?.height);
 const role = suppliedRole ?? (url.endsWith(".svg") ? "img" : undefined);
 const srcset = size && variants.length > 0 ? imageSrcset(url, { ...size, variants }) : undefined;
 const sizes = srcset && resolvedWidth ? imageSizes(resolvedWidth) : undefined;
